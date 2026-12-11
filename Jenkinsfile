@@ -29,7 +29,7 @@ pipeline {
             steps {
                 bat "docker rm -f ${CONTAINER_NAME} 2>nul || exit /b 0"
                 bat "docker run -d --name ${CONTAINER_NAME} -p 8085:8080 ${IMAGE_NAME}:latest"
-                bat "timeout /t 5 /nobreak >nul"
+                sleep(time: 8, unit: 'SECONDS')
             }
         }
 
