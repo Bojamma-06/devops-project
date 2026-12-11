@@ -1,6 +1,8 @@
 pipeline {
     agent any
-
+    tools {
+        maven 'Maven3'
+    }
     environment {
         IMAGE_NAME = "devops-project-app"
         CONTAINER_NAME = "devops-project-container"
