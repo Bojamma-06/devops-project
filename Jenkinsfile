@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('1. Git Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/YOUR_USERNAME/devops-project.git'
+                git branch: 'main', url: 'https://github.com/bojamma-06/devops-project.git'
             }
         }
 
