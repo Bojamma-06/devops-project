@@ -1,8 +1,6 @@
 pipeline {
     agent any
-    tools {
-        maven 'Maven3'
-    }
+
     environment {
         IMAGE_NAME = "devops-project-app"
         CONTAINER_NAME = "devops-project-container"
@@ -17,7 +15,7 @@ pipeline {
 
         stage('2. Maven Build & Package') {
             steps {
-                bat 'mvn clean package -DskipTests'
+                bat 'mvnw.cmd clean package -DskipTests'
             }
         }
 
@@ -37,7 +35,7 @@ pipeline {
 
         stage('5. Selenium UI Testing') {
             steps {
-                bat 'mvn test'
+                bat 'mvnw.cmd test'
             }
         }
     }
